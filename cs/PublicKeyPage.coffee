@@ -3,10 +3,10 @@ import { decodedWif, generatedWif, hexIsValid, publicKey, wifIsValid } from './C
 import { COMPRESSED_PUBLIC_KEY_SIZE, UNCOMPRESSED_PUBLIC_KEY_SIZE } from './Common'
 import ModifiableText from './ModifiableText'
 
-import Button from '@material-ui/core/Button'
-import Paper from '@material-ui/core/Paper'
+import Button from '@mui/material/Button'
+import Paper from '@mui/material/Paper'
 import React, { Component } from 'react'
-import Typography from '@material-ui/core/Typography'
+import Typography from '@mui/material/Typography'
 `
 
 class PublicKeyPage extends Component
@@ -95,9 +95,9 @@ DerivationPaper = (props) ->
         helperText="invalid private key"
         onChange={onChange}
       />
-      Private Key (hex):&nbsp;&nbsp;<span class="code"><b>{privKey.toString("hex")}</b></span><br/>
+      Private Key (hex):&nbsp;&nbsp;<span className="code"><b>{privKey.toString("hex")}</b></span><br/>
       Compressed:&nbsp;&nbsp;<b>{compressed.toString()}</b><br/>
-      Public Key:&nbsp;&nbsp;<span class="code"><b>{pubKey.toString('hex')}</b></span>
+      Public Key:&nbsp;&nbsp;<span className="code"><b>{pubKey.toString('hex')}</b></span>
     </div>
   </Paper>
 

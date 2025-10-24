@@ -5,21 +5,12 @@ import { base58EncodedAddress, pubKeyHash, decodedBase58Address, addressTypeName
 import { P2PKH_PREFIX, P2SH_PREFIX, DECODED_BASE58_ADDRESS_SIZE } from './Common'
 import ModifiableText from './ModifiableText'
 
-import Button from '@material-ui/core/Button'
-import Paper from '@material-ui/core/Paper'
+import Base58 from 'base-58'
+import Button from '@mui/material/Button'
+import Paper from '@mui/material/Paper'
 import React, { Component } from 'react'
-import Typography from '@material-ui/core/Typography'
+import Typography from '@mui/material/Typography'
 `
-
-Base58 = require "base-58"
-
-#.my-card-content {
-#  padding: 16px;
-#}
-#.my-card {
-#  height: 100px;
-#  width: 300px;
-#}
 
 class AddressPage extends Component
   constructor: (props) ->
@@ -326,11 +317,11 @@ class AddressPage extends Component
     if not checksumIsValid(work)
       @setState { validator: { address: valueBuf, valid: false, details: "Checksum mismatch" }}
       return
-    
+
     if addressTypeName(work[0]) is null
       @setState { validator: { address: valueBuf, valid: false, details: "Invalid prefix" }}
       return
-    
+
     @setState { validator: { wif: valueBuf, valid: true, details: "Valid" }}
     return
 
@@ -384,7 +375,7 @@ DerivationPaper = (props) ->
         helperText="invalid private key"
         onChange={onPrivateKeyChange}
       />
-      Compressed  :&nbsp;&nbsp;<b><span class="code">{if compressed? then compressed.toString() else ''}</span></b><br/>
+      Compressed  :&nbsp;&nbsp;<b><span className="code">{if compressed? then compressed.toString() else ''}</span></b><br/>
       <ModifiableText
         value={if pubKey? then pubKey.toString('hex') else ''}
         validator={hexIsValidPublicKey}
@@ -404,38 +395,38 @@ DerivationPaper = (props) ->
       <div style={{margin: "1%"}}>
         <Typography variant="h6">Checksum</Typography>
         <div style={{margin: "1%"}}>
-          <span class="code">00&nbsp;{if hash? then hash.toString('hex') else ''}</span>
+          <span className="code">00&nbsp;{if hash? then hash.toString('hex') else ''}</span>
           &nbsp;&nbsp;⟹&nbsp;&nbsp;
           SHA-256(SHA-256())
           &nbsp;&nbsp;⟹&nbsp;&nbsp;
-          <b><span class="code">{if p2pkh? then p2pkh.check.toString('hex') else ''}</span></b>
+          <b><span className="code">{if p2pkh? then p2pkh.check.toString('hex') else ''}</span></b>
         </div>
         <Typography variant="h6">Address</Typography>
         <div style={{margin: "1%"}}>
-          <span class="code">00&nbsp;{if hash? then hash.toString('hex') else ''}&nbsp;{if p2pkh? then p2pkh.check.toString('hex') else ''}</span>
+          <span className="code">00&nbsp;{if hash? then hash.toString('hex') else ''}&nbsp;{if p2pkh? then p2pkh.check.toString('hex') else ''}</span>
           &nbsp;&nbsp;⟹&nbsp;&nbsp;
           Base58()
           &nbsp;&nbsp;⟹&nbsp;&nbsp;
-          <b><span class="code">{if p2pkh? then p2pkh.address.toString() else ''}</span></b>
+          <b><span className="code">{if p2pkh? then p2pkh.address.toString() else ''}</span></b>
         </div>
       </div>
       <Typography variant="h5">P2SH</Typography>
       <div style={{margin: "1%"}}>
         <Typography variant="h6">Checksum</Typography>
         <div style={{margin: "1%"}}>
-          <span class="code">05&nbsp;{if hash? then hash.toString('hex') else ''}</span>
+          <span className="code">05&nbsp;{if hash? then hash.toString('hex') else ''}</span>
           &nbsp;&nbsp;⟹&nbsp;&nbsp;
           SHA-256(SHA-256())
           &nbsp;&nbsp;⟹&nbsp;&nbsp;
-          <b><span class="code">{if p2sh? then p2sh.check.toString('hex')else ''}</span></b>
+          <b><span className="code">{if p2sh? then p2sh.check.toString('hex') else ''}</span></b>
         </div>
         <Typography variant="h6">Address</Typography>
         <div style={{margin: "1%"}}>
-          <span class="code">05&nbsp;{if hash? then hash.toString('hex') else ''}&nbsp;{if p2sh? then p2sh.check.toString('hex') else ''}</span>
+          <span className="code">05&nbsp;{if hash? then hash.toString('hex') else ''}&nbsp;{if p2sh? then p2sh.check.toString('hex') else ''}</span>
           &nbsp;&nbsp;⟹&nbsp;&nbsp;
           Base58()
           &nbsp;&nbsp;⟹&nbsp;&nbsp;
-          <b><span class="code">{if p2sh? then p2sh.address.toString() else ''}</span></b>
+          <b><span className="code">{if p2sh? then p2sh.address.toString() else ''}</span></b>
         </div>
       </div>
       <Typography variant="h5">Bech32</Typography>
@@ -456,9 +447,9 @@ DecodingPaper = (props) ->
         helperText="invalid address"
         onChange={onChange}
       />
-      Prefix:&nbsp;&nbsp;<b><span class="code">{if prefix? then prefix.toString(16) else ''} ({if prefix? then addressTypeName(prefix)} else '')</span></b><br/>
-      PubKeyHash:&nbsp;&nbsp;<b><span class="code">{if hash? then hash.toString('hex') else ''}</span></b><br/>
-      Checksum:&nbsp;&nbsp;<b><span class="code">{if check? then check.toString('hex') else ''}</span></b><br/>
+      Prefix:&nbsp;&nbsp;<b><span className="code">{if prefix? then prefix.toString(16) else ''} ({if prefix? then addressTypeName(prefix) else ''})</span></b><br/>
+      PubKeyHash:&nbsp;&nbsp;<b><span className="code">{if hash? then hash.toString('hex') else ''}</span></b><br/>
+      Checksum:&nbsp;&nbsp;<b><span className="code">{if check? then check.toString('hex') else ''}</span></b><br/>
     </div>
   </Paper>
 

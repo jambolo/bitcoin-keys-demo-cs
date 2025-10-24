@@ -3,27 +3,18 @@ import { publicKey, pubKeyHash, P2PKH_PREFIX, BASE58_ALPHABET } from './Common'
 import { base58Address, addressTypeName } from './Common'
 import ModifiableText from './ModifiableText'
 
-import Button from '@material-ui/core/Button'
-import Paper from '@material-ui/core/Paper'
+import * as Crypto from 'crypto'
+import Button from '@mui/material/Button'
+import Paper from '@mui/material/Paper'
 import React, { Component } from 'react'
-import Typography from '@material-ui/core/Typography'
+import Typography from '@mui/material/Typography'
 `
-
-Crypto = require "crypto"
 
 randomInt = (min, max) ->
   buf = Crypto.randomBytes(8)
   high = buf.readUInt32BE(0)
   low = buf.readUInt32BE(4)
   return Math.floor(((high * 2**32 + low) / 2**64) * (max - min) + min)
-
-#.my-card-content {
-#  padding: 16px;
-#}
-#.my-card {
-#  height: 100px;
-#  width: 300px;
-#}
 
 ###
 # Generates a mini key.
@@ -79,7 +70,7 @@ validateMiniKey =  (miniKey) ->
   hash = Crypto.createHash('sha256').update(miniKey + '?').digest()
   if hash[0] !=  0
       return [false, "Invalid: Check failed"]
-  
+
   return [true, "Valid"]
 
 class MiniKeyPage extends Component

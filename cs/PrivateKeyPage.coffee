@@ -3,13 +3,12 @@ import { base58IsValid, checksumIsValid, decodedWif, encodedWif, generatedPrivat
 import { DECODED_COMPRESSED_PRIVATE_KEY_SIZE, DECODED_UNCOMPRESSED_PRIVATE_KEY_SIZE, MAX_PRIVATE_KEY, MIN_PRIVATE_KEY, PRIVATE_KEY_SIZE } from './Common'
 import ModifiableText from './ModifiableText'
 
-import Button from '@material-ui/core/Button'
-import Paper from '@material-ui/core/Paper'
+import Base58 from 'base-58'
+import Button from '@mui/material/Button'
+import Paper from '@mui/material/Paper'
 import React, { Component } from 'react'
-import Typography from '@material-ui/core/Typography'
+import Typography from '@mui/material/Typography'
 `
-
-Base58 = require "base-58"
 
 class PrivateKeyPage extends Component
   constructor: (props) ->
@@ -89,7 +88,7 @@ class PrivateKeyPage extends Component
       compressed
     }
 
-    return      
+    return
 
   handleValidatorChange: (value) =>
     valueBuf = Buffer.from(value)
@@ -111,11 +110,11 @@ class PrivateKeyPage extends Component
     if not checksumIsValid(work)
       @setState { validator: { wif: valueBuf, valid: false, details: "Checksum mismatch" }}
       return
-    
+
     if work[0] != 0x80
       @setState { validator: { wif: valueBuf, valid: false, details: "Invalid prefix" }}
       return
-    
+
     privKey = work[1...1 + PRIVATE_KEY_SIZE]
     if privKey.compare(MIN_PRIVATE_KEY) < 0 or privKey.compare(MAX_PRIVATE_KEY) > 0
       @setState { validator: { wif: valueBuf, valid: false, details: "Private key is outside of the valid range" }}

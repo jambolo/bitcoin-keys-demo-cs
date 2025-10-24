@@ -1,9 +1,8 @@
 `
-import IconButton from '@material-ui/core/IconButton'
+import IconButton from '@mui/material/IconButton'
 import React, { Component } from 'react'
-import RefreshIcon from '@material-ui/icons/Refresh'
-import TextField from '@material-ui/core/TextField'
-import { makeStyles } from '@material-ui/styles'
+import RefreshIcon from '@mui/icons-material/Refresh'
+import TextField from '@mui/material/TextField'
 `
 
 class ModifiableText extends Component
@@ -46,33 +45,26 @@ class ModifiableText extends Component
       }
     </div>
 
-useStyles = makeStyles( (theme) ->
-  {
-    root:
-      width: '140ch'
-  })
-
 ValidatedTextField = (props) ->
   { value, label, valid, helperText, onChange, onKeyDown } = props
-  classes = useStyles()
   if valid
     <TextField
-      className={classes.root}
+      sx={{ width: '140ch' }}
       variant="outlined"
-      autoFocus 
-      margin="normal" 
+      autoFocus
+      margin="normal"
       value={value}
       label={label}
       onChange={onChange}
       onKeyDown={onKeyDown}
     />
   else
-    <TextField 
-      className={classes.root}
+    <TextField
+      sx={{ width: '140ch' }}
       error
       variant="outlined"
-      autoFocus 
-      margin="normal" 
+      autoFocus
+      margin="normal"
       value={value}
       label={label}
       onChange={onChange}

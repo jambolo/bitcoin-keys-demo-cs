@@ -2,8 +2,10 @@
 # Constants and utility functions for Bitcoin key and address validation.
 #
 ###
-Base58 = require "base-58"
-Crypto = require "crypto"
+`
+import Base58 from 'base-58'
+import * as Crypto from 'crypto'
+`
 
 #.my-card-content {
 #  padding: 16px;
@@ -93,7 +95,7 @@ logExitIfDebugging = (args...) ->
 
 ###
 # Checks if the given text is a valid Base58 encoded string.
-# 
+#
 # @param {string} text - The text to be validated as Base58.
 # @returns {boolean} - Returns true if the text is a valid Base58 encoded string, otherwise false.
 ###
@@ -146,14 +148,14 @@ privateKeyIsValid = (key) ->
 
 ###
 # Checks if the given hexadecimal string is a valid private key.
-# 
+#
 # @param {string} hex - The hexadecimal string to validate.
 # @returns {boolean} - Returns true if the hex string is a valid private key, otherwise false.
 ###
 export hexIsValidPrivateKey = (hex) ->
   logEnterIfDebugging "hexIsValidPrivateKey: (hex=#{hex.toString()})"
 
-  logExitIfDebugging "hexIsValidPrivateKey: hexIsValid returned #{hexIsValid(hex)}" if not hexIsValid(hex) 
+  logExitIfDebugging "hexIsValidPrivateKey: hexIsValid returned #{hexIsValid(hex)}" if not hexIsValid(hex)
   return false if not hexIsValid(hex)
 
   logExitIfDebugging "hexIsValidPrivateKey: hex.length=#{hex.length}" if hex.length != PRIVATE_KEY_SIZE*2
@@ -167,7 +169,7 @@ export hexIsValidPrivateKey = (hex) ->
 
 ###
 # Checks if the provided string is valid Wallet Import Format (WIF).
-# 
+#
 # @param {string} wif - The data to be validated.
 # @returns {boolean} - Returns true if the string is valid, otherwise false.
 ###
@@ -208,11 +210,11 @@ publicKeyIsValid = (key) ->
 export hexIsValidPublicKey = (hex) ->
   logEnterIfDebugging "hexIsValidPublicKey: (hex=#{hex.toString()})"
 
-  logExitIfDebugging "hexIsValidPublicKey: hexIsValid returned #{hexIsValid(hex)}" if not hexIsValid(hex) 
+  logExitIfDebugging "hexIsValidPublicKey: hexIsValid returned #{hexIsValid(hex)}" if not hexIsValid(hex)
   return if not hexIsValid(hex)
 
-  logExitIfDebugging "hexIsValidPublicKey: hex.length=#{hex.length}" if hex.length != COMPRESSED_PUBLIC_KEY_SIZE * 2 and hex.length != UNCOMPRESSED_PUBLIC_KEY_SIZE * 2 
-  return false if hex.length != COMPRESSED_PUBLIC_KEY_SIZE * 2 and hex.length != UNCOMPRESSED_PUBLIC_KEY_SIZE * 2 
+  logExitIfDebugging "hexIsValidPublicKey: hex.length=#{hex.length}" if hex.length != COMPRESSED_PUBLIC_KEY_SIZE * 2 and hex.length != UNCOMPRESSED_PUBLIC_KEY_SIZE * 2
+  return false if hex.length != COMPRESSED_PUBLIC_KEY_SIZE * 2 and hex.length != UNCOMPRESSED_PUBLIC_KEY_SIZE * 2
 
   key = Buffer.from(hex.toString(), 'hex')
   valid = publicKeyIsValid(key)
@@ -233,28 +235,21 @@ pubKeyHashIsValid = (hash) ->
 
   logExitIfDebugging "pubKeyHashIsValid: returning true"
   return true
-  logEnterIfDebugging "pubKeyHashIsValid: (hash=#{hash.toString('hex')})"
-
-  logExitIfDebugging "pubKeyHashIsValid: hash.length=#{}{hash.length}" if hash.length != PUBKEYHASH_SIZE
-  return false if hash.length != PUBKEYHASH_SIZE
-
-  logExitIfDebugging "pubKeyHashIsValid: returning true"
-  return true
 
 ###
 # Checks if the given string is a valid public key hash in hex.
-# 
+#
 # @param {string} hex - The hexadecimal string to validate.
 # @returns {boolean} - Returns true if the string is a valid public key hash, otherwise false.
 ###
 export hexIsValidPubkeyHash = (hex) ->
   logEnterIfDebugging "hexIsValidPubkeyHash: (hex=#{hex.toString()})"
 
-  logExitIfDebugging "hexIsValidPubkeyHash: hexIsValid returned #{hexIsValid(hex)}" if not hexIsValid(hex) 
+  logExitIfDebugging "hexIsValidPubkeyHash: hexIsValid returned #{hexIsValid(hex)}" if not hexIsValid(hex)
   return if not hexIsValid(hex)
 
   logExitIfDebugging "hexIsValidPubkeyHash: hex.length=#{hex.length}" if hex.length != PUBKEYHASH_SIZE * 2
-  return false if hex.length != PUBKEYHASH_SIZE * 2 
+  return false if hex.length != PUBKEYHASH_SIZE * 2
 
   hash = Buffer.from(hex.toString(), 'hex')
   valid = pubKeyHashIsValid(hash)
@@ -309,7 +304,7 @@ export generatedPrivateKey = () ->
 
 ###
 # Generates a new WIF-encoded secp256k1 private key.
-# 
+#
 # @returns {String} The generated key.
 ###
 export generatedWif = () ->
@@ -338,7 +333,7 @@ export encodedWif = (key, compressed = true, prefix = 0x80) ->
 
 ###
 # Decodes a Wallet Import Format (WIF) string into a private key.
-# 
+#
 # @param {string} wif - The WIF string to decode.
 # @returns {Object} - The decoded WIF information.
 ###
@@ -393,7 +388,7 @@ export pubKeyHash = (pubKey) ->
 
   hash1 = Crypto.createHash('sha256').update(pubKey).digest()
   hash2 = Crypto.createHash('ripemd160').update(hash1).digest()
-  
+
   logExitIfDebugging "pubKeyHash: returning #{hash2.toString('hex')}"
   return hash2
 
